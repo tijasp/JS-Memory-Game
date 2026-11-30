@@ -18,6 +18,7 @@ export class Game {
         this.cards = [];
         this.flippedCards = [];
         this.moves = 0;
+        this.freeze = false;
 
         this.board = new Board(this.cards, this);
     };
@@ -56,10 +57,21 @@ export class Game {
     };
 
     /**
-    * Creates Start button, and listen for a click to creates card objects and render them.
+    * Verify state of the card, ignore if the player is frozen or if the card is already flipped/matched.
+    * @param {object} card - Clicked card 
     */
-    clickHandler() {
-
+    clickHandler(card) {
+        if (card.isFlipped || this.freeze) return;
+        
     };
 
+    /**
+    * Freeze a player for 1 second
+    */
+    freezePlayer() {
+        this.freeze = true;
+
+        setTimeout(() => {
+            this.freeze = false;
+        }, 1000)};
 };

@@ -25,7 +25,7 @@ export class Board {
             card.element.append(card.img);
 
             card.element.addEventListener("click", () => {
-                this.game.clickHandler();
+                this.game.clickHandler(card);
             });
         });
     }
