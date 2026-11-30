@@ -15,12 +15,12 @@ export class Game {
     ];
     
     constructor() {
-        this.cards = [];
-        this.flippedCards = [];
-        this.moves = 0;
-        this.freeze = false;
+        this.cards = []; // Contains all card objects
+        this.flippedCards = []; // Contains currend flipped card objects
+        this.moves = 0; // Total moves (+1 per card match try)
+        this.freeze = false; // Freeze status of player, true = frozen.
 
-        this.board = new Board(this.cards, this);
+        this.board = new Board(this.cards); // Creates board Object
     };
 
     /**
@@ -51,27 +51,29 @@ export class Game {
     createCards() {
         this.#pairNames.forEach(name => {
             for (let i = 1; i <= 2; i++) {
-                this.cards.push(new Card(name));
+                this.cards.push(new Card(name, this));
             };
         });
     };
 
     /**
     * Verify state of the card, ignore if the player is frozen or if the card is already flipped/matched.
+    * Then decide the action to perform (check match / flip card)
     * @param {object} card - Clicked card 
     */
     clickHandler(card) {
         if (card.isFlipped || this.freeze) return;
-        
+        card.flip();
     };
 
     /**
-    * Freeze a player for 1 second
+    * Blocks player actions for 1000ms
     */
     freezePlayer() {
         this.freeze = true;
 
         setTimeout(() => {
             this.freeze = false;
-        }, 1000)};
+        }, 1000)
+    };
 };
