@@ -1,6 +1,11 @@
 export class Board {
     main = document.querySelector("main");
 
+    /**
+    * Board object, used to manipulate DOM elements of the game.
+    * @param {Array} cards - Array with all card objects
+    * @param {Object} game - Current game object
+    */
     constructor(cards, game) {
         this.cards = cards;
         this.statsContainer = document.createElement("section");
@@ -28,7 +33,7 @@ export class Board {
                 this.game.clickHandler(card);
             });
         });
-    }
+    };
 
     /**
     * Append all game elements (Sections / Stats / Cards)
@@ -40,5 +45,14 @@ export class Board {
         this.cards.forEach(card => {
             this.cardContainer.append(card.element);
         });
+    };
+
+    /**
+    * Switch the isFlipped boolean property, and add/remove hidden class of img
+    * @param {object} card - Card to flip
+    */
+    flip(card) {
+        card.flip();
+        card.img.classList.toggle("hidden");
     };
 };
