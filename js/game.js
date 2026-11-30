@@ -3,7 +3,7 @@ import { Board } from "./board.js";
 
 export class Game {
     // Config of all pair names
-    #pairs = [
+    #pairNames = [
         "c-plus",
         "c-sharp",
         "css",
@@ -19,20 +19,28 @@ export class Game {
         this.flippedCards = [];
         this.moves = 0;
 
-        this.board = new Board(this.cards)
+        this.board = new Board(this.cards, this);
     };
 
     /**
     * Creates Start button, and listen for a click to creates card objects and render them.
     */
     init() {
+        // Creates the start button, and add it in the DOM
         const startButton = document.createElement("button");
         startButton.id = "start";
         startButton.textContent = "Start";
         document.querySelector("main").append(startButton);
+
+        // Creates card objects
+        this.createCards();
+        // initialize game UI elements
+        this.board.init();
         
+        // When start button is clicked, create card objects, creates all game elements in the DOM and remove the start button
         startButton.addEventListener("click", () => {
-            this.createCards();
+            startButton.remove();
+            this.board.render();
         });
     };
 
@@ -40,11 +48,18 @@ export class Game {
     * Creates 2 card object per pair name, and push them in this.cards array
     */
     createCards() {
-        this.#pairs.forEach(name => {
+        this.#pairNames.forEach(name => {
             for (let i = 1; i <= 2; i++) {
                 this.cards.push(new Card(name));
             };
         });
+    };
+
+    /**
+    * Creates Start button, and listen for a click to creates card objects and render them.
+    */
+    clickHandler() {
+
     };
 
 };

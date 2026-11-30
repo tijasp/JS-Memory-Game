@@ -1,5 +1,44 @@
 export class Board {
-    constructor() {
+    main = document.querySelector("main");
 
+    constructor(cards, game) {
+        this.cards = cards;
+        this.statsContainer = document.createElement("section");
+        this.cardContainer = document.createElement("section");
+
+        this.game = game;
+    };
+
+    /**
+    * Creates card section, stats sections, and card elements (with a click event listeners)
+    * But they are not pushed in the DOM.
+    */
+    init() {
+        this.statsContainer.id = "statsSection";
+        this.cardContainer.id = "cardSection";
+
+        this.cards.forEach(card => {
+            card.element.className = "card";
+            card.img = document.createElement("img");
+            card.img.className = "hidden";
+            card.img.src = `../assets/${card.name}.webp`;
+            card.element.append(card.img);
+
+            card.element.addEventListener("click", () => {
+                this.game.clickHandler();
+            });
+        });
+    }
+
+    /**
+    * Append all game elements (Sections / Stats / Cards)
+    */
+    render() {
+        this.main.append(this.statsContainer);
+        this.main.append(this.cardContainer);
+
+        this.cards.forEach(card => {
+            this.cardContainer.append(card.element);
+        });
     };
 };
