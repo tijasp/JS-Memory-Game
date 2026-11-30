@@ -27,16 +27,13 @@ export class Game {
     * Creates Start button, and listen for a click to creates card objects and render them.
     */
     init() {
-        // Creates the start button, and add it in the DOM
-        const startButton = document.createElement("button");
+        const startButton = document.createElement("button"); // Creates the start button element
         startButton.id = "start";
         startButton.textContent = "Start";
-        document.querySelector("main").append(startButton);
+        document.querySelector("main").append(startButton); // Adding start button in the DOM
 
-        // Creates card objects
-        this.createCards();
-        // initialize game UI elements
-        this.board.init();
+        this.createCards(); // Creates card objects
+        this.board.init(); // initialize game UI elements
         
         // When start button is clicked, create card objects, creates all game elements in the DOM and remove the start button
         startButton.addEventListener("click", () => {

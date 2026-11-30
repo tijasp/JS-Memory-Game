@@ -8,19 +8,20 @@ export class Card {
         this.game = game;
 
         this.name = name;
-        this.isFlipped = false;
-        this.isMatched = false;
+        this.isFlipped = false; // Display state of the card
+        this.isMatched = false; // True if the pair is matched
 
-        this.element = document.createElement("div");
+        this.element = document.createElement("div"); // Card div
         this.element.className = "card";
 
-        this.img = document.createElement("img");
+        this.img = document.createElement("img"); // Img element in the Card div
         this.img.className = "hidden";
         this.img.src = `../assets/${this.name}.webp`;
-        this.element.append(this.img);
+        this.element.append(this.img); // Adding it to the card div element
 
+        // Listen for clicks on the card element, and call Game.clickHandler() method with card object as a param
         this.element.addEventListener("click", () => {
-            this.game.clickHandler(this);
+            this.game.clickHandler(this); 
         });
     };
 
