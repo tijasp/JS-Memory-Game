@@ -11,5 +11,10 @@ export class Card {
         this.element = document.createElement("div");
     };
 
-
+     /**
+    * Invert Boolean value of isFlipped property
+    */
+    flip() {
+        this.isFlipped = this.isFlipped === true ? false : true;
+    }
 };
