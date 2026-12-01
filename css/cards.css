@@ -16,14 +16,6 @@
     display: none;
 }
 
-.flipped {
-    border-color: var(--white);
-}
-
-.wrong {
-    border-color: var(--red);
-}
-
 .matched {
     border-color: var(--green);
 }
