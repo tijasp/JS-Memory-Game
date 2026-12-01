@@ -61,16 +61,35 @@ export class Game {
     clickHandler(card) {
         if (card.isFlipped || this.freeze) return;
         card.flip();
+
+        this.flippedCards.push(card);
+        if (this.flippedCards.length == 2) this.verifyMatch();
     };
 
     /**
-    * Blocks player actions for 1000ms
+    * Checks if the flippeds card are matching.
+    * If they are matching, changing theire property value and adding green borders to the card div.
+    * If not matching, display the cards and freeze player mooves for 1000ms
+    * Then resets "flippedCards" Array.
     */
-    freezePlayer() {
-        this.freeze = true;
+    verifyMatch() {
+        if (this.flippedCards[0].name === this.flippedCards[1].name) {
+            this.flippedCards.forEach(card => {
+               card.match(); 
+            });
+            this.flippedCards = [];
+        } else {
+            this.freeze = true;
+            
+            setTimeout(() => {
+                this.flippedCards.forEach(card => {
+                    card.flip();
+                });
 
-        setTimeout(() => {
-            this.freeze = false;
-        }, 1000)
+                this.freeze = false;
+                this.flippedCards = [];
+
+            }, 1000);
+        };
     };
 };
