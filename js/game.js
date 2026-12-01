@@ -98,7 +98,7 @@ export class Game {
     * Checks if the flipped cards are matching, and updates the moves/matched pairs counters.
     * If the cards match, changes isMatched card property value and adds green borders to the card div.
     * If all pairs are matched, call the finishGame() function.
-    * If cards aren't matching, displays the cards and freeze player moves for 1000ms, then hide cards and unfreeze.
+    * If cards aren't matching, displays the cards with red border colors and freezes player moves for 1000ms.
     * Then resets "flippedCards" Array.
     * @param - None
     * @return - none
@@ -116,9 +116,13 @@ export class Game {
 
         } else {
             this.freeze = true; // Freeze players
+            this.flippedCards.forEach(card => card.element.classList.add("bad-guess")); // Adds card red border color
             
             setTimeout(() => { // Waits 1000s to exec these instructions
-                this.flippedCards.forEach(card => card.hide()); // Hide cards
+                this.flippedCards.forEach(card => {
+                    card.element.classList.remove("bad-guess"); // Removes card red border color
+                    card.hide(); // Hide cards
+                }); 
                 this.flippedCards = []; // Resets flipped card array
                 this.freeze = false; // Unfreeze player
             }, 1000);

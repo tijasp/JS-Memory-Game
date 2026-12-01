@@ -19,3 +19,7 @@
 .matched {
     border-color: var(--green);
 }
+
+.bad-guess {
+    border-color: var(--red);
+}
