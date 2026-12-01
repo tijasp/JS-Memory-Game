@@ -132,8 +132,16 @@ export class Game {
     */
     finishGame() {
         if (this.moves > this.bestScore) this.saveScore();
+
+        // To add : Congrats message with stats (played time ?)
+        // CSS Animations
     };
 
+    /**
+    * Saves the actual score (moves count) to the localStorage
+    * @param - None
+    * @return - none
+    */
     saveScore() {
         localStorage.setItem("bestScore", this.moves);
     };
