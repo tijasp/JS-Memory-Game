@@ -25,6 +25,8 @@ export class Game {
 
     /**
     * Creates Start button, and listen for a click to creates card objects and render them.
+    * @param - None
+    * @return - none
     */
     init() {
         const startButton = document.createElement("button"); // Creates the start button element
@@ -44,6 +46,8 @@ export class Game {
 
     /**
     * Creates 2 card object per pair name, and push them in this.cards array
+    * @param - None
+    * @return - none
     */
     createCards() {
         this.#pairNames.forEach(name => {
@@ -57,6 +61,7 @@ export class Game {
     * Verify state of the card, ignore if the player is frozen or if the card is already flipped/matched.
     * Then decide the action to perform (check match / flip card)
     * @param {object} card - Clicked card 
+    * @return - none
     */
     clickHandler(card) {
         if (card.isFlipped || this.freeze) return;
@@ -71,6 +76,8 @@ export class Game {
     * If they are matching, changing theire property value and adding green borders to the card div.
     * If not matching, display the cards and freeze player mooves for 1000ms
     * Then resets "flippedCards" Array.
+    * @param - None
+    * @return - none
     */
     verifyMatch() {
         if (this.flippedCards[0].name === this.flippedCards[1].name) {

@@ -24,16 +24,24 @@ export class Card {
             this.game.clickHandler(this); 
         });
     };
+    
 
     /**
     * Invert Boolean value of isFlipped property
     * Toggles the "hidden" class to display/hide the card
+    * @param - None
+    * @return - none
     */
     flip() {
         this.isFlipped = this.isFlipped === true ? false : true;
         this.img.classList.toggle("hidden");
     };
 
+    /**
+    * Invert Boolean value of isMatched property
+    * @param - None
+    * @return - none
+    */
     match() {
         this.isMatched = true;
         this.element.classList.add("matched");

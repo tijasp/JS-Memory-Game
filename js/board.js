@@ -4,6 +4,7 @@ export class Board {
     /**
     * Board object, used to manipulate DOM elements of the game board.
     * @param {Array} cards - Array with all card objects
+    * @return - none
     */
     constructor(cards) {
         this.cards = cards; // Array with all card objects
@@ -14,6 +15,8 @@ export class Board {
     /**
     * Creates card section, stats sections
     * But they are not pushed in the DOM.
+    * @param - None
+    * @return - none
     */
     init() {
         this.statsContainer.id = "statsSection";
@@ -22,6 +25,8 @@ export class Board {
 
     /**
     * Append all game elements (Sections / Stats / Cards)
+    * @param - None
+    * @return - none
     */
     render() {
         this.main.append(this.statsContainer);
