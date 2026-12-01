@@ -24,7 +24,7 @@ export class Game {
     };
 
     /**
-    * Creates Start button, and listen for a click to creates card objects and render them.
+    * Creates Start button, and listen for a click to creates card objects and render all the board
     * @param - None
     * @return - none
     */
