@@ -15,7 +15,7 @@ export class Board {
         this.movesContainer = document.createElement("h1"); // Moves count element in stats section
         this.movesCount = document.createElement("span") // Moves number
         this.bestScoreContainer = document.createElement("h1"); // Best score element in stats section
-        this.bestScore = document.createElement("span") // Best Score number
+        this.bestScore = document.createElement("span"); // Best Score number
 
         this.cardContainer = document.createElement("section"); // <section> where cards will be displayed
     };

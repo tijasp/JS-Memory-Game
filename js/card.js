@@ -7,7 +7,7 @@ export class Card {
     constructor(name, game) {
         this.game = game;  // Current game object
 
-        this.name = name;
+        this.name = name; // Card name
         this.isFlipped = false; // Display state of the card
         this.isMatched = false; // True if the pair is matched
 
@@ -24,7 +24,7 @@ export class Card {
     };
     
     /**
-    * Verify the actual state of the card, then flip the card or ignore it.
+    * Verify the actual state of the card when clicked, then flip the card or ignore it.
     * @param - None
     * @return - none
     */
@@ -34,9 +34,9 @@ export class Card {
     };
 
     /**
-    * Set Boolean value of isFlipped to "true"
-    * Display the card image by removing "hidden" class
-    * Then inform the Game that it got flipped.
+    * Sets Boolean value of isFlipped to "true"
+    * Displays the card image by removing "hidden" class
+    * Then informs the Game that it got flipped.
     * @param - None
     * @return - none
     */

@@ -16,13 +16,13 @@ export class Game {
     
     constructor() {
         this.cards = []; // Contains all card objects
-        this.flippedCards = []; // Contains currend flipped card objects
-        this.freeze = false; // Freeze status of player, true = frozen.
+        this.flippedCards = []; // Contains current flipped card objects
+        this.freeze = false; // Freeze status of player, true = frozen
         this.moves = 0; // Total moves (+1 per card match try)
         this.matchedPairs = 0; // Count of matched pairs
         this.bestScore = localStorage.getItem("bestScore") || 0; // Get localstored best score, 0 if didn't exists
 
-        this.board = new Board(this.cards, this); // Creates board Object
+        this.board = new Board(this.cards, this); // Creates board object
     };
 
     /**
@@ -37,7 +37,7 @@ export class Game {
         startButton.textContent = "Start";
         main.append(startButton); // Adding start button in the DOM
 
-        this.board.init(); // initialize game UI elements
+        this.board.init(); // initialize board elements
         
         // When start button is clicked, delete it and creates a new game
         startButton.addEventListener("click", () => {
@@ -47,18 +47,19 @@ export class Game {
     };
 
     /**
-    * Creates new game by creating card objects, shuffle the array with all cards, and render the Board.
+    * Creates new game by creating card objects, shuffle cards array, and render the Board.
     * @param - None
     * @return - none
     */
     newGame() {
         this.createCards(); // Creates card objects
         this.shuffle(); // Shuffles cards array
-        this.board.render();
+        this.board.render(); // Renders board
     };
 
     /**
-    * Creates 2 card object per pair name, and push them in this.cards array
+    * Creates 2 card object per pair name (configured in #pairNames array), 
+    * and push them in cards array
     * @param - None
     * @return - none
     */
@@ -83,8 +84,8 @@ export class Game {
     };
 
     /**
-    * Stock a new flipped card into the flippedCards Array, 
-    * then if there are 2 flipped card it start the match verification.
+    * Stocks a new flipped card into the flippedCards Array, 
+    * then check if there are 2 flipped card and start the match verification.
     * @param {object} card - Flipped card object
     * @return - none
     */
@@ -94,9 +95,10 @@ export class Game {
     };
 
     /**
-    * Checks if the flippeds card are matching, and updates the moves and matched pairs counters.
-    * If they are matching, changes isMatched property value and adding green borders to the card div.
-    * If not matching, display the cards and freeze player moves for 1000ms
+    * Checks if the flipped cards are matching, and updates the moves/matched pairs counters.
+    * If the cards match, changes isMatched card property value and adds green borders to the card div.
+    * If all pairs are matched, call the finishGame() function.
+    * If cards aren't matching, displays the cards and freeze player moves for 1000ms, then hide cards and unfreeze.
     * Then resets "flippedCards" Array.
     * @param - None
     * @return - none
@@ -107,20 +109,18 @@ export class Game {
 
         if (this.flippedCards[0].name === this.flippedCards[1].name) {
             this.flippedCards.forEach(card => card.match());
-            this.flippedCards = [];
+            this.flippedCards = []; // Resets flipped card array
 
-            this.matchedPairs ++
-            // Finish the game if all pairs are matched
-            if (this.matchedPairs === this.#pairNames.length) this.finishGame();
+            this.matchedPairs ++; // Add 1 to the matched pairs counter
+            if (this.matchedPairs === this.#pairNames.length) this.finishGame(); // Finish the game if all pairs are matched
 
         } else {
-            this.freeze = true;
+            this.freeze = true; // Freeze players
             
-            setTimeout(() => {
-                this.flippedCards.forEach(card => card.hide());
-                this.flippedCards = [];
-                this.freeze = false;
-                
+            setTimeout(() => { // Waits 1000s to exec these instructions
+                this.flippedCards.forEach(card => card.hide()); // Hide cards
+                this.flippedCards = []; // Resets flipped card array
+                this.freeze = false; // Unfreeze player
             }, 1000);
         };
     };
@@ -131,7 +131,7 @@ export class Game {
     * @return - none
     */
     finishGame() {
-        if (this.moves > this.bestScore) this.saveScore();
+        if (this.moves > this.bestScore) this.saveScore(); // If the actual score (moves count) is better than old saved Best Score, saves the new one
 
         // To add : Congrats message with stats (played time ?)
         // CSS Animations
