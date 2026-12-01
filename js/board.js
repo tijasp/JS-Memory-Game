@@ -35,7 +35,7 @@ export class Board {
         this.movesCount.style.color = "var(--blue)";
 
         this.bestScoreContainer.textContent = "Best score: ";
-        this.bestScore.textContent = 0;
+        this.bestScore.textContent = this.game.bestScore;
         this.bestScore.style.color = "var(--green)";
     };
 
