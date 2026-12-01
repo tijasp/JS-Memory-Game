@@ -5,7 +5,7 @@ export class Card {
     * @param {object} game - Current game object
     */
     constructor(name, game) {
-        this.game = game;
+        this.game = game;  // Current game object
 
         this.name = name;
         this.isFlipped = false; // Display state of the card
@@ -19,22 +19,42 @@ export class Card {
         this.img.src = `../assets/${this.name}.webp`;
         this.element.append(this.img); // Adding it to the card div element
 
-        // Listen for clicks on the card element, and call Game.clickHandler() method with card object as a param
-        this.element.addEventListener("click", () => {
-            this.game.clickHandler(this); 
-        });
+        // Listen for clicks on the card element, and call clickHandler() method
+        this.element.addEventListener("click", () => this.clickHandler());
     };
     
+    /**
+    * Verify the actual state of the card, then flip the card or ignore it.
+    * @param - None
+    * @return - none
+    */
+    clickHandler() {
+        if (this.isFlipped || this.isMatched || this.game.freeze) return;
+        this.flip();
+    };
 
     /**
-    * Invert Boolean value of isFlipped property
-    * Toggles the "hidden" class to display/hide the card
+    * Set Boolean value of isFlipped to "true"
+    * Display the card image by removing "hidden" class
+    * Then inform the Game that it got flipped.
     * @param - None
     * @return - none
     */
     flip() {
-        this.isFlipped = this.isFlipped === true ? false : true;
-        this.img.classList.toggle("hidden");
+        this.isFlipped = true;
+        this.img.classList.remove("hidden");
+        this.game.newFlippedCard(this);
+    };
+
+    /**
+    * Set Boolean value of isFlipped to "false"
+    * Hide the card image by adding "hidden" class
+    * @param - None
+    * @return - none
+    */
+    hide() {
+        this.isFlipped = false;
+        this.img.classList.add("hidden");
     };
 
     /**
