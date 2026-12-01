@@ -34,5 +34,8 @@ export class Card {
         this.img.classList.toggle("hidden");
     };
 
-    
+    match() {
+        this.isMatched = true;
+        this.element.classList.add("matched");
+    };
 };
