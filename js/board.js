@@ -14,6 +14,8 @@ export class Board {
         this.statsContainer = document.createElement("section"); // <section> where stats will be displayed
         this.movesContainer = document.createElement("h1"); // Moves count element in stats section
         this.movesCount = document.createElement("span") // Moves number
+        this.bestScoreContainer = document.createElement("h1"); // Best score element in stats section
+        this.bestScore = document.createElement("span") // Best Score number
 
         this.cardContainer = document.createElement("section"); // <section> where cards will be displayed
     };
@@ -31,6 +33,10 @@ export class Board {
         this.movesContainer.textContent = "Moves: ";
         this.movesCount.textContent = 0;
         this.movesCount.style.color = "var(--blue)";
+
+        this.bestScoreContainer.textContent = "Best score: ";
+        this.bestScore.textContent = 0;
+        this.bestScore.style.color = "var(--green)";
     };
 
     /**
@@ -44,6 +50,9 @@ export class Board {
 
         this.movesContainer.append(this.movesCount);
         this.statsContainer.append(this.movesContainer);
+
+        this.bestScoreContainer.append(this.bestScore);
+        this.statsContainer.append(this.bestScoreContainer);
         
         this.cards.forEach(card => {
             this.cardContainer.append(card.element);
