@@ -6,14 +6,20 @@ export class Board {
     * @param {Array} cards - Array with all card objects
     * @return - none
     */
-    constructor(cards) {
+    constructor(cards, game) {
+        this.game = game; // Current game object
+
         this.cards = cards; // Array with all card objects
+
         this.statsContainer = document.createElement("section"); // <section> where stats will be displayed
+        this.movesContainer = document.createElement("h1"); // Moves count element in stats section
+        this.movesCount = document.createElement("span") // Moves number
+
         this.cardContainer = document.createElement("section"); // <section> where cards will be displayed
     };
 
     /**
-    * Creates card section, stats sections
+    * Config all board elements
     * But they are not pushed in the DOM.
     * @param - None
     * @return - none
@@ -21,6 +27,10 @@ export class Board {
     init() {
         this.statsContainer.id = "statsSection";
         this.cardContainer.id = "cardSection";
+
+        this.movesContainer.textContent = "Moves: ";
+        this.movesCount.textContent = 0;
+        this.movesCount.style.color = "var(--blue)";
     };
 
     /**
@@ -32,8 +42,20 @@ export class Board {
         this.main.append(this.statsContainer);
         this.main.append(this.cardContainer);
 
+        this.movesContainer.append(this.movesCount);
+        this.statsContainer.append(this.movesContainer);
+        
         this.cards.forEach(card => {
             this.cardContainer.append(card.element);
         });
+    };
+
+    /**
+    * Updates the displayed moves count
+    * @param - None
+    * @return - none
+    */
+    updateMovesCount() {
+        this.movesCount.textContent = this.game.moves;
     };
 };
