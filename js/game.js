@@ -4,14 +4,14 @@ import { Board } from "./board.js";
 export class Game {
     // Config of all pair names
     #pairNames = [
-        "c-plus",
-        "c-sharp",
-        "css",
+        "python",
         "html",
-        "java",
+        "css",
         "js",
         "php",
-        "python"
+        "c-plus",
+        "c-sharp",
+        "java"
     ];
     
     constructor() {
@@ -24,7 +24,7 @@ export class Game {
     };
 
     /**
-    * Creates Start button, and listen for a click to creates card objects and render all the board
+    * Creates Start button, initialize Board class, and wait for a click to create a new game
     * @param - None
     * @return - none
     */
@@ -34,15 +34,25 @@ export class Game {
         startButton.textContent = "Start";
         document.querySelector("main").append(startButton); // Adding start button in the DOM
 
-        this.createCards(); // Creates card objects
-        this.shuffle(); // Shuffles cards array
         this.board.init(); // initialize game UI elements
         
         // When start button is clicked, create card objects, creates all game elements in the DOM and remove the start button
         startButton.addEventListener("click", () => {
             startButton.remove();
-            this.board.render();
+            this.newGame();
+            
         });
+    };
+
+    /**
+    * Creates new game by creating card objects, shuffle the array with all cards, and render the Board.
+    * @param - None
+    * @return - none
+    */
+    newGame() {
+        this.createCards(); // Creates card objects
+        this.shuffle(); // Shuffles cards array
+        this.board.render();
     };
 
     /**
