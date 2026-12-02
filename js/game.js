@@ -116,11 +116,11 @@ export class Game {
 
         } else {
             this.freeze = true; // Freeze players
-            this.flippedCards.forEach(card => card.element.classList.add("bad-guess")); // Adds card red border color
+            this.flippedCards.forEach(card => card.toggleRedBorders()); // Adds card red border color
             
             setTimeout(() => { // Waits 1000s to exec these instructions
                 this.flippedCards.forEach(card => {
-                    card.element.classList.remove("bad-guess"); // Removes card red border color
+                    card.toggleRedBorders(); // Removes card red border color
                     card.hide(); // Hide cards
                 }); 
                 this.flippedCards = []; // Resets flipped card array
@@ -139,9 +139,6 @@ export class Game {
             this.saveScore();
             this.board.updateBestScore(this.moves);
         }; 
-
-        // To add : Congrats message with stats (played time ?)
-        // CSS Animations
     };
 
     /**
