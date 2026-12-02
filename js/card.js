@@ -14,8 +14,13 @@ export class Card {
         this.element = document.createElement("div"); // Card div
         this.element.className = "card";
 
-        this.img = document.createElement("img"); // Img element in the Card div
-        this.img.className = "hidden";
+        this.hiddenImg = document.createElement("img"); // Hidden image element in the Card div
+        this.hiddenImg.className = "front";
+        this.hiddenImg.src = `assets/hidden.webp`;
+        this.element.append(this.hiddenImg); // Adding it to the card div element
+
+        this.img = document.createElement("img"); // Logo image element in the Card div
+        this.img.className = "back";
         this.img.src = `assets/${this.name}.webp`;
         this.element.append(this.img); // Adding it to the card div element
 
@@ -35,26 +40,26 @@ export class Card {
 
     /**
     * Sets Boolean value of isFlipped to "true"
-    * Displays the card image by removing "hidden" class
+    * Displays the card image by removing "flipped" class
     * Then informs the Game that it got flipped.
     * @param - None
     * @return - none
     */
     flip() {
         this.isFlipped = true;
-        this.img.classList.remove("hidden");
+        this.element.classList.add("flipped");
         this.game.newFlippedCard(this);
     };
 
     /**
     * Set Boolean value of isFlipped to "false"
-    * Hide the card image by adding "hidden" class
+    * Hide the card image by adding "flipped" class
     * @param - None
     * @return - none
     */
     hide() {
         this.isFlipped = false;
-        this.img.classList.add("hidden");
+        this.element.classList.remove("flipped");
     };
 
     /**
@@ -65,5 +70,14 @@ export class Card {
     match() {
         this.isMatched = true;
         this.element.classList.add("matched");
+    };
+
+    /**
+    * Toggles red border color
+    * @param - None
+    * @return - none
+    */
+    toggleRedBorders() {
+        this.element.classList.toggle("bad-guess");
     };
 };

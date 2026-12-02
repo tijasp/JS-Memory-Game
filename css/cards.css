@@ -1,19 +1,35 @@
 .card {
+    width: 7.5rem;
+    height: 7.5rem;
+    
     display: flex;
     justify-content: center;
     align-items: center;
 
-    background-image: url("../assets/hidden.webp");
     background-color: var(--card-background-color);
-    background-size: cover;
-    background-position: center;
     border: 2px solid var(--blue);
     border-radius: 0.5rem;
+
+    position: relative;
     cursor: pointer;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    transition: rotate 250ms ease-in;
 }
 
-.hidden {
-    display: none;
+.front,
+.back {
+    position: absolute;
+    inset: auto;
+    backface-visibility: hidden;
+}
+
+.back {
+    rotate: y 180deg;
+}
+
+.card.flipped {
+    rotate: y 180deg;
 }
 
 .matched {
