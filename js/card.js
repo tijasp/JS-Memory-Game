@@ -16,7 +16,7 @@ export class Card {
 
         this.img = document.createElement("img"); // Img element in the Card div
         this.img.className = "hidden";
-        this.img.src = `../assets/${this.name}.webp`;
+        this.img.src = `assets/${this.name}.webp`;
         this.element.append(this.img); // Adding it to the card div element
 
         // Listen for clicks on the card element, and call clickHandler() method
