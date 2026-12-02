@@ -130,12 +130,15 @@ export class Game {
     };
 
     /**
-    * Compare actual score and best score, save it if the score is better
+    * Compare actual score and best score, save it and update displayed best score if actual score is better
     * @param - None
     * @return - none
     */
     finishGame() {
-        if (this.moves > this.bestScore) this.saveScore(); // If the actual score (moves count) is better than old saved Best Score, saves the new one
+        if (this.moves < this.bestScore) {
+            this.saveScore();
+            this.board.updateBestScore(this.moves);
+        }; 
 
         // To add : Congrats message with stats (played time ?)
         // CSS Animations

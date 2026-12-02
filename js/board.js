@@ -67,4 +67,13 @@ export class Board {
     updateMovesCount() {
         this.movesCount.textContent = this.game.moves;
     };
+
+    /**
+    * Updates the displayed Best score
+    * @param {Number} newBest - New best score
+    * @return - none
+    */
+    updateBestScore(newBest) {
+        this.bestScore.textContent = newBest;
+    };
 };
