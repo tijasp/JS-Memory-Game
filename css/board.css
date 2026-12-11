@@ -27,6 +27,13 @@
     color: var(--green);
 }
 
+.overlay {
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(5px);
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
 .winMessage {
     max-width: 20rem;
     padding: 1rem;
