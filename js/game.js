@@ -18,11 +18,7 @@ export class Game {
         this.cards = []; // Contains all card objects
         this.flippedCards = []; // Contains current flipped card objects
         this.freeze = false; // Freeze status of player, true = frozen
-        this.moves = 0; // Total moves (+1 per card match try)
-        this.matchedPairs = 0; // Count of matched pairs
-        this.bestScore = localStorage.getItem("bestScore") || 0; // Get localstored best score, 0 if didn't exists
-
-        this.board = new Board(this.cards, this); // Creates board object
+        this.bestScore = localStorage.getItem("bestScore") || 0;
     };
 
     /**
@@ -33,9 +29,7 @@ export class Game {
     init() {
         const startButton = document.getElementById("start"); // Creates the start button element
         const article = document.querySelector("article");
-        
-        this.board.init(); // initialize board elements
-        
+                
         // When start button is clicked, delete it and creates a new game
         startButton.addEventListener("click", () => {
             startButton.remove();
@@ -50,8 +44,14 @@ export class Game {
     * @return - none
     */
     newGame() {
+        this.cards = []; // Resets card array
+        this.moves = 0; // Total moves (+1 per card match try)
+        this.matchedPairs = 0; // Count of matched pairs
+
         this.createCards(); // Creates card objects
         this.shuffle(); // Shuffles cards array
+
+        this.board = new Board(this.cards, this); // Creates/Resets new board object
         this.board.render(); // Renders board
     };
 
@@ -103,7 +103,7 @@ export class Game {
     */
     verifyMatch() {
         this.moves ++;
-        this.board.updateMovesCount();
+        this.board.updateMovesCount(this.moves);
 
         if (this.flippedCards[0].name === this.flippedCards[1].name) {
             this.flippedCards.forEach(card => card.match());
@@ -133,6 +133,7 @@ export class Game {
     */
     finishGame() {
         if (this.moves < this.bestScore) {
+            this.bestScore = this.moves;
             this.saveScore();
             this.board.updateBestScore(this.moves);
         }; 
@@ -146,6 +147,6 @@ export class Game {
     * @return - none
     */
     saveScore() {
-        localStorage.setItem("bestScore", this.moves);
+        localStorage.setItem("bestScore", this.bestScore);
     };
 };
