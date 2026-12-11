@@ -31,17 +31,15 @@ export class Game {
     * @return - none
     */
     init() {
-        const main = document.querySelector("main");
-        const startButton = document.createElement("button"); // Creates the start button element
-        startButton.id = "start";
-        startButton.textContent = "Start";
-        main.append(startButton); // Adding start button in the DOM
-
+        const startButton = document.getElementById("start"); // Creates the start button element
+        const article = document.querySelector("article");
+        
         this.board.init(); // initialize board elements
         
         // When start button is clicked, delete it and creates a new game
         startButton.addEventListener("click", () => {
             startButton.remove();
+            article.remove();
             this.newGame();
         });
     };
@@ -116,16 +114,15 @@ export class Game {
 
         } else {
             this.freeze = true; // Freeze players
-            this.flippedCards.forEach(card => card.toggleRedBorders()); // Adds card red border color
+            this.flippedCards.forEach(card => card.badGuess()); // Adds card red border color
             
             setTimeout(() => { // Waits 1000s to exec these instructions
                 this.flippedCards.forEach(card => {
-                    card.toggleRedBorders(); // Removes card red border color
                     card.hide(); // Hide cards
                 }); 
                 this.flippedCards = []; // Resets flipped card array
                 this.freeze = false; // Unfreeze player
-            }, 1000);
+            }, 1500);
         };
     };
 
@@ -139,6 +136,8 @@ export class Game {
             this.saveScore();
             this.board.updateBestScore(this.moves);
         }; 
+
+        this.board.displayWinMessage(this.moves, this.bestScore);
     };
 
     /**

@@ -17,11 +17,15 @@ export class Card {
         this.hiddenImg = document.createElement("img"); // Hidden image element in the Card div
         this.hiddenImg.className = "front";
         this.hiddenImg.src = `assets/hidden.webp`;
+        this.hiddenImg.alt = "Illustration of an hidden card"
+        this.hiddenImg.draggable = false;
         this.element.append(this.hiddenImg); // Adding it to the card div element
 
         this.img = document.createElement("img"); // Logo image element in the Card div
         this.img.className = "back";
         this.img.src = `assets/${this.name}.webp`;
+        this.img.alt = `${this.name} logo`;
+        this.img.draggable = false;
         this.element.append(this.img); // Adding it to the card div element
 
         // Listen for clicks on the card element, and call clickHandler() method
@@ -52,7 +56,7 @@ export class Card {
     };
 
     /**
-    * Set Boolean value of isFlipped to "false"
+    * Sets Boolean value of isFlipped to "false"
     * Hide the card image by adding "flipped" class
     * @param - None
     * @return - none
@@ -60,24 +64,25 @@ export class Card {
     hide() {
         this.isFlipped = false;
         this.element.classList.remove("flipped");
+        this.element.style.borderColor = "var(--blue)";
     };
 
     /**
-    * Invert Boolean value of isMatched property
+    * Inverts Boolean value of isMatched property
     * @param - None
     * @return - none
     */
     match() {
         this.isMatched = true;
-        this.element.classList.add("matched");
+        this.element.style.borderColor = "var(--green)";
     };
 
     /**
-    * Toggles red border color
+    * Adds red borders
     * @param - None
     * @return - none
     */
-    toggleRedBorders() {
-        this.element.classList.toggle("bad-guess");
+    badGuess() {
+        this.element.style.borderColor = "var(--red)";
     };
 };

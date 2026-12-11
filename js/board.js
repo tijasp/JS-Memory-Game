@@ -8,16 +8,11 @@ export class Board {
     */
     constructor(cards, game) {
         this.game = game; // Current game object
-
         this.cards = cards; // Array with all card objects
 
-        this.statsContainer = document.createElement("section"); // <section> where stats will be displayed
-        this.movesContainer = document.createElement("h1"); // Moves count element in stats section
-        this.movesCount = document.createElement("span") // Moves number
-        this.bestScoreContainer = document.createElement("h1"); // Best score element in stats section
-        this.bestScore = document.createElement("span"); // Best Score number
-
-        this.cardContainer = document.createElement("section"); // <section> where cards will be displayed
+        this.statsContainer = document.createElement("section");
+        this.cardContainer = document.createElement("section");
+        this.winMessage = document.createElement("div");
     };
 
     /**
@@ -27,16 +22,21 @@ export class Board {
     * @return - none
     */
     init() {
-        this.statsContainer.id = "statsSection";
-        this.cardContainer.id = "cardSection";
+        this.statsContainer.className = "statsSection";
+        this.cardContainer.className = "cardSection";
+        this.winMessage.className = "winMessage";
 
-        this.movesContainer.textContent = "Moves: ";
-        this.movesCount.textContent = 0;
-        this.movesCount.style.color = "var(--blue)";
+        this.movesStatsContainer = document.createElement("h2");
+        this.movesStatsContainer.innerText = "Moves: ";
+        this.movesCount = document.createElement("span");
+        this.movesCount.className = "blue-text";
+        this.movesCount.innerText = "0";
 
-        this.bestScoreContainer.textContent = "Best score: ";
-        this.bestScore.textContent = this.game.bestScore;
-        this.bestScore.style.color = "var(--green)";
+        this.bestScoreContainer = document.createElement("h2");
+        this.bestScoreContainer.innerText = "Best score: ";
+        this.bestScoreDisplay = document.createElement("span");
+        this.bestScoreDisplay.className = "green-text";
+        this.bestScoreDisplay.innerText = this.game.bestScore;
     };
 
     /**
@@ -45,14 +45,15 @@ export class Board {
     * @return - none
     */
     render() {
-        this.main.append(this.statsContainer);
-        this.main.append(this.cardContainer);
+        this.movesStatsContainer.append(this.movesCount);
+        this.bestScoreContainer.append(this.bestScoreDisplay);
 
-        this.movesContainer.append(this.movesCount);
-        this.statsContainer.append(this.movesContainer);
-
-        this.bestScoreContainer.append(this.bestScore);
+        this.statsContainer.append(this.movesStatsContainer);
         this.statsContainer.append(this.bestScoreContainer);
+
+        this.main.append(this.statsContainer);
+
+        this.main.append(this.cardContainer);
         
         this.cards.forEach(card => {
             this.cardContainer.append(card.element);
@@ -75,5 +76,23 @@ export class Board {
     */
     updateBestScore(newBest) {
         this.bestScore.textContent = newBest;
+    };
+
+    displayWinMessage(score, bestScore) {
+        this.winMessage.innerHTML = `
+        <h2>Congratulations 🎉</h1>
+        <img src="assets/trophy.webp" alt="Trophy illustration">
+        <div>
+            <h3>Score: <span class="blue-text">${score}</span></h2>
+            <h2>Best score: <span class="green-text">${bestScore}</span></h2>
+        </div>`;
+
+        this.restartButton = document.createElement("button");
+        this.restartButton.id = "restart";
+        this.restartButton.className = "blueButton";
+        this.restartButton.textContent = "Play again";
+
+        this.winMessage.appendChild(this.restartButton);
+        this.main.appendChild(this.winMessage);
     };
 };

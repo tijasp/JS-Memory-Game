@@ -1,62 +1,128 @@
+@import url("header.css");
+@import url("footer.css");
+@import url("board.css");
 @import url("cards.css");
-@import url("buttons.css");
 
 :root {
+    /* Shadow */
+    --shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.30), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+
     /* Colors */
-    --background-color: #202029;
-    --card-background-color: #0f0f0f;
-    --blue: #5782f9;
-    --red: #f85252;
-    --green: #6ae66a;
-    --white: #ffffff;
+    --background-color: #2C2C3B;
+    --dark-grey: #212121;
+    --grey: #353535;
+    --blue: #066FB9;
+    --light-blue: #00BBFF;
+    --green: #6DFF92;
+    --red: #FF383C;
 
     /* Fonts */
-    --main-font: "Ubuntu";
+    --font: "Ubuntu";
+
+    --h1-size: 2rem;
+    --h1-weight: 500;
+    
+    --title-size: 1.25rem;
+    --title-weight: 500;
+
+    --body-highlight-size: 1rem;
+    --body-highlight-weight: 500;
+
+    --body-size: 1rem;
+    --body-weight: 400;
 }
 
-/* Reset */
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    user-select: none;
+    font-family: var(--font);
+    color: white;
 }
 
 body {
     height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
 
-    font-family: var(--main-font);
-    color: var(--white);
     background-color: var(--background-color);
 }
 
+main {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-self: stretch;
+    gap: 1rem;
+    flex: 1 0 0;
+}
+
+h1 {
+    font-size: var(--h1-size);
+    font-weight: var(--h1-weight);
+}
+
+h2,
+h3 {
+    font-size: var(--title-size);
+    font-weight: var(--title-weight);
+}
+
 button {
-    padding: 0.5rem 1rem;
-    font-weight: 900;
-    border: none;
-    border-radius: 0.25rem;
+    font-size: var(--body-highlight-size);
+    font-weight: var(--body-highlight-weight);
     cursor: pointer;
 }
 
-img {
-    width: 75%;
-    padding: 0.5rem;
-    background-color: var(--card-background-color);
+p {
+    font-size: var(--body-size);
+    font-weight: var(--body-weight);
 }
 
-/* Sections */
-#statsSection {
-    margin: 2rem auto;
+article {
+    width: 100%;
+    max-width: 40rem;
     display: flex;
+    padding: 0.625rem;
+    flex-direction: column;
     justify-content: center;
-    gap: 10%;
+    align-items: center;
+    gap: 1rem;
+
+    border-radius: 0.5rem;
+    border-left: 3px solid var(--light-blue);
+    background-color: var(--dark-grey);
 }
 
-#cardSection {
-    display: grid;
-    grid: repeat(4, 1fr) / repeat(4, 1fr);
-    row-gap: 1rem;
-    column-gap: 1rem;
+img {
+    width: 100%;
+    padding: 10%;
+    border-radius: 0.5rem;
+}
+
+button {
+    display: flex;
+    padding: 0.5rem 4rem;
+    justify-content: center;
+    align-items: center;
+
+    border: none;
+    border-radius: 10rem;
+    background-color: var(--blue);
+    box-shadow: var(--shadow);
+    color: white;
+}
+
+@media screen and (min-width: 1024px) {
+    :root {
+        --h1-size: 3rem;
+        --title-size: 2rem;
+        --body-highlight-size: 1.25rem;
+        --body-size: 1.25rem;
+    }
 }

@@ -1,0 +1,11 @@
+header {
+    display: flex;
+    padding: 1rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.625rem;
+    align-self: stretch;
+
+    background-color: var(--dark-grey);
+    border-bottom: 2px solid var(--blue);
+}

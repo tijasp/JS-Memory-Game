@@ -1,0 +1,17 @@
+footer {
+    display: flex;
+    padding: 0.625rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: stretch;
+
+    border-top: 2px solid var(--blue);
+    background-color: var(--dark-grey);
+}
+
+footer a {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}

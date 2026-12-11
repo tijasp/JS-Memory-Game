@@ -1,28 +1,35 @@
 .card {
-    width: 7.5rem;
-    height: 7.5rem;
-    
     display: flex;
-    justify-content: center;
-    align-items: center;
-
-    background-color: var(--card-background-color);
-    border: 2px solid var(--blue);
-    border-radius: 0.5rem;
+    padding: 0.625rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+    aspect-ratio: 1/1;
+    grid-row: span 1;
+    grid-column: span 1;
+    justify-self: stretch;
 
     position: relative;
     cursor: pointer;
     perspective: 1000px;
     transform-style: preserve-3d;
     transition: rotate 250ms ease-in;
+
+    border-radius: 0.5rem;
+    border: 2px solid var(--blue);
+    background-color: var(--dark-grey);
 }
 
 .front,
 .back {
     position: absolute;
-    inset: auto;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     backface-visibility: hidden;
 }
+
 
 .back {
     rotate: y 180deg;
@@ -30,12 +37,15 @@
 
 .card.flipped {
     rotate: y 180deg;
-}
-
-.matched {
-    border-color: var(--green);
+    border-color: white;
 }
 
 .bad-guess {
     border-color: var(--red);
+}
+
+@media screen and (min-width: 1024px) {
+    .card {
+        border: 3px solid var(--blue);
+    }
 }
